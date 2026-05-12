@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Teatro · Tarjetas de Estudio</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#f5f0e8;--paper:#fffef9;--ink:#2c2416;--dim:#7a6e5f;--line:#e0d8c8;
+  --c1:#c0392b;--c2:#2980b9;--c3:#27ae60;
+  --shadow:0 2px 8px rgba(0,0,0,0.08),0 1px 2px rgba(0,0,0,0.06);
+}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;min-height:100vh;padding:32px 16px 60px;}
+
+.header{text-align:center;max-width:720px;margin:0 auto 36px;}
+.header-label{font-family:'Inter',sans-serif;font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--dim);margin-bottom:10px;}
+.header h1{font-family:'Lora',serif;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:600;color:var(--ink);line-height:1.2;}
+.header p{margin-top:10px;font-size:.88rem;color:var(--dim);line-height:1.6;}
+.divider{width:60px;height:2px;background:var(--ink);margin:18px auto 0;opacity:.15;}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;max-width:1100px;margin:0 auto;}
+
+.card{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--cc);padding:22px 20px 18px;cursor:pointer;position:relative;transition:box-shadow .2s,transform .2s;box-shadow:var(--shadow);}
+.card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,0.1);}
+.card-num{font-size:.6rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--cc);font-weight:600;margin-bottom:6px;}
+.card h2{font-family:'Lora',serif;font-size:1rem;font-weight:600;color:var(--ink);line-height:1.35;margin-bottom:8px;}
+.card-preview{font-size:.82rem;color:var(--dim);line-height:1.55;}
+.card-footer{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:.75rem;color:var(--cc);font-weight:600;letter-spacing:.5px;display:flex;justify-content:space-between;align-items:center;}
+.card-footer span{opacity:.5;font-size:.7rem;color:var(--dim);}
+
+.ov{position:fixed;inset:0;background:rgba(44,36,22,0.45);z-index:100;display:flex;align-items:flex-start;justify-content:center;padding:24px 16px 32px;opacity:0;pointer-events:none;transition:opacity .25s;overflow-y:auto;}
+.ov.on{opacity:1;pointer-events:all;}
+
+.modal{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--mc);width:100%;max-width:820px;margin:auto;transform:translateY(12px) scale(.98);transition:transform .28s;box-shadow:0 8px 40px rgba(0,0,0,0.15);}
+.ov.on .modal{transform:none;}
+
+.mhead{padding:22px 26px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:sticky;top:0;background:var(--paper);z-index:5;}
+.mnum{font-size:.6rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--mc);font-weight:600;margin-bottom:4px;}
+.mtitle{font-family:'Lora',serif;font-size:1.15rem;font-weight:600;color:var(--ink);}
+.mclose{background:none;border:1px solid var(--line);color:var(--dim);width:30px;height:30px;cursor:pointer;font-size:.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:border-color .2s,color .2s;}
+.mclose:hover{border-color:var(--mc);color:var(--ink);}
+
+.mbody{padding:24px 26px 36px;}
+
+.sec{margin-bottom:24px;}
+.sec-title{font-size:.65rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--mc);font-weight:600;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--line);}
+
+.def{background:#f9f6f0;border-left:3px solid var(--mc);padding:10px 14px;margin-bottom:12px;font-size:.9rem;line-height:1.65;color:var(--ink);}
+.def strong{color:var(--mc);}
+
+ul.clean{list-style:none;display:flex;flex-direction:column;gap:7px;}
+ul.clean li{display:flex;gap:10px;font-size:.88rem;line-height:1.6;color:#3a3228;}
+ul.clean li::before{content:'—';color:var(--mc);flex-shrink:0;font-weight:600;}
+ul.clean li strong{color:var(--ink);}
+
+.kc{display:inline-block;background:#f0ebe0;border:1px solid var(--line);padding:2px 8px;font-size:.78rem;font-weight:600;color:var(--ink);margin:2px 2px 4px 0;}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px;}
+@media(max-width:540px){.two{grid-template-columns:1fr;}}
+.box{background:#f9f6f0;border:1px solid var(--line);padding:13px 14px;}
+.box h4{font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--mc);font-weight:600;margin-bottom:8px;}
+.box p{font-size:.85rem;line-height:1.6;color:#3a3228;}
+
+.summary{background:#f0ebe0;border:1px solid #d8d0bc;padding:13px 16px;margin-top:24px;}
+.summary-label{font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-bottom:5px;}
+.summary p{font-family:'Lora',serif;font-size:.9rem;font-style:italic;line-height:1.7;color:var(--ink);}
+
+.teatro-block{background:#f9f6f0;border:1px solid var(--line);border-left:3px solid var(--mc);padding:12px 16px;margin:8px 0;}
+.teatro-block .tb-label{font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--mc);font-weight:600;margin-bottom:6px;}
+.teatro-block .tb-text{font-size:.87rem;line-height:1.65;color:var(--ink);}
+
+.sub-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;}
+@media(max-width:560px){.sub-grid{grid-template-columns:1fr;}}
+.sub-card{background:#f9f6f0;border:1px solid var(--line);border-top:2px solid var(--chip-color,var(--mc));padding:12px 13px;}
+.sub-card .sc-name{font-size:.68rem;letter-spacing:1.8px;text-transform:uppercase;font-weight:700;color:var(--chip-color,var(--mc));margin-bottom:7px;}
+.sub-card .sc-body{font-size:.83rem;line-height:1.6;color:#3a3228;}
+
+.cc1{--cc:#c0392b;} .cc2{--cc:#2980b9;} .cc3{--cc:#27ae60;}
+.mc1{--mc:#c0392b;} .mc2{--mc:#2980b9;} .mc3{--mc:#27ae60;}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-label">Lengua y Literatura · El Teatro</div>
+  <h1>El Teatro</h1>
+  <p>3 tarjetas · Haz clic para ver el contenido completo</p>
+  <div class="divider"></div>
+</div>
+
+<div class="grid">
+  <div class="card cc1" onclick="open_(0)">
+    <div class="card-num">Tarjeta 01</div>
+    <h2>Historia de los Espacios Teatrales</h2>
+    <p class="card-preview">Del teatro griego en colinas a las gradas romanas, los corrales de comedias del siglo XVI y el teatro moderno.</p>
+    <div class="card-footer">Ver contenido completo <span>4 etapas</span></div>
+  </div>
+  <div class="card cc2" onclick="open_(1)">
+    <div class="card-num">Tarjeta 02</div>
+    <h2>El Diálogo y las Acotaciones</h2>
+    <p class="card-preview">Los dos elementos escritos del texto teatral: las acotaciones (instrucciones en cursiva) y los diálogos (palabras de los personajes).</p>
+    <div class="card-footer">Ver contenido completo <span>2 elementos</span></div>
+  </div>
+  <div class="card cc3" onclick="open_(2)">
+    <div class="card-num">Tarjeta 03</div>
+    <h2>Subgéneros Teatrales</h2>
+    <p class="card-preview">El paso, el entremés y el sainete: tres piezas cómicas breves con personajes populares y ambientes costumbristas.</p>
+    <div class="card-footer">Ver contenido completo <span>3 subgéneros</span></div>
+  </div>
+</div>
+
+<!-- Overlay -->
+<div class="ov" id="ov" onclick="bgClose(event)">
+  <div class="modal mc1" id="mo">
+    <div class="mhead">
+      <div>
+        <div class="mnum" id="mnum">Tarjeta 01</div>
+        <div class="mtitle" id="mtitle">Historia de los Espacios Teatrales</div>
+      </div>
+      <button class="mclose" onclick="close_()">✕</button>
+    </div>
+    <div class="mbody" id="mbody"></div>
+  </div>
+</div>
+
+<script>
+const D = [
+
+// ── 01 ──────────────────────────────────────────────
+{num:"Tarjeta 01", title:"Historia de los Espacios Teatrales", c:"mc1", html:`
+<div class="sec">
+  <div class="sec-title">Teatro Griego y Romano</div>
+  <div class="teatro-block">
+    <div class="tb-label">Teatro Griego (siglo V a.C.)</div>
+    <div class="tb-text">En el siglo V a.C., el <strong>teatro griego</strong> se valía de pendientes de colinas para construir gradas que optimizaban la percepción acústica del público. Más adelante, el <strong>teatro romano</strong> añadió un espacio columnado que servía de decorado.</div>
+  </div>
+  <div class="teatro-block">
+    <div class="tb-label">Teatro Medieval</div>
+    <div class="tb-text">En época medieval se interpretaban escenas de temática religiosa en los templos, pero la falta de espacio obligó a trasladar las representaciones a <strong>tablados portátiles</strong> de madera sobre caballetes en las plazas de la iglesia.</div>
+  </div>
+</div>
+<div class="sec">
+  <div class="sec-title">Corrales de Comedias y Teatro Moderno</div>
+  <div class="teatro-block">
+    <div class="tb-label">Siglo XVI — Corrales de Comedias</div>
+    <div class="tb-text">A partir del siglo XVI se extendió el uso de <strong>corrales de comedias</strong> en las casas, que eran patios interiores de las casas en los que se elevaba un escenario frente al que el público se distribuía según género y clase social, la mayoría de pie.</div>
+  </div>
+  <div class="teatro-block">
+    <div class="tb-label">Siglo XIX — Actualidad: Teatro Moderno</div>
+    <div class="tb-text">Desde el siglo XIX hasta la actualidad, la proliferación del teatro de masas y las necesidades escénicas favorecieron la evolución hacia un <strong>teatro moderno</strong> en el que destacan la versatilidad y las innovaciones tecnológicas.</div>
+  </div>
+</div>
+<div class="sec">
+  <div class="sec-title">Conceptos clave</div>
+  <span class="kc">Teatro griego</span><span class="kc">Teatro romano</span><span class="kc">Tablados portátiles</span><span class="kc">Corrales de comedias</span><span class="kc">Teatro moderno</span><span class="kc">Gradas</span><span class="kc">Acústica</span>
+</div>
+<div class="summary">
+  <div class="summary-label">Resumen</div>
+  <p>El espacio teatral ha evolucionado desde las laderas griegas y los tablados medievales, pasando por los corrales de comedias del Siglo de Oro, hasta el teatro moderno de innovaciones tecnológicas.</p>
+</div>
+`},
+
+// ── 02 ──────────────────────────────────────────────
+{num:"Tarjeta 02", title:"El Diálogo y las Acotaciones", c:"mc2", html:`
+<div class="sec">
+  <div class="sec-title">Los dos elementos del texto teatral</div>
+  <div class="def">El texto teatral se organiza en dos partes escritas: las <strong>acotaciones</strong> y los <strong>diálogos</strong>. Ambas son esenciales para la representación y la lectura de la obra.</div>
+</div>
+<div class="sec">
+  <div class="sec-title">Las Acotaciones</div>
+  <div class="teatro-block">
+    <div class="tb-label">Definición</div>
+    <div class="tb-text">Las <strong>acotaciones</strong> son instrucciones en cursiva del autor para el director o los actores.</div>
+  </div>
+</div>
+<div class="sec">
+  <div class="sec-title">Los Diálogos</div>
+  <div class="teatro-block">
+    <div class="tb-label">Definición</div>
+    <div class="tb-text">Los <strong>diálogos</strong> son las palabras que intercambian los personajes, indicadas con su nombre delante.</div>
+  </div>
+</div>
+<div class="sec">
+  <div class="sec-title">Comparativa</div>
+  <div class="two">
+    <div class="box">
+      <h4>Acotaciones</h4>
+      <p>Escritas <em>en cursiva</em>. Son instrucciones del autor dirigidas al director y a los actores. No las pronuncian los personajes en escena.</p>
+    </div>
+    <div class="box">
+      <h4>Diálogos</h4>
+      <p>Son las palabras que intercambian los personajes. Aparecen precedidas del nombre del personaje que habla.</p>
+    </div>
+  </div>
+</div>
+<div class="sec">
+  <div class="sec-title">Conceptos clave</div>
+  <span class="kc">Acotaciones</span><span class="kc">Diálogos</span><span class="kc">Cursiva</span><span class="kc">Director</span><span class="kc">Actores</span><span class="kc">Personajes</span><span class="kc">Texto teatral</span>
+</div>
+<div class="summary">
+  <div class="summary-label">Resumen</div>
+  <p>Las acotaciones (en cursiva, del autor al director/actores) y los diálogos (palabras de los personajes, con su nombre delante) son los dos pilares del texto dramático escrito.</p>
+</div>
+`},
+
+// ── 03 ──────────────────────────────────────────────
+{num:"Tarjeta 03", title:"Subgéneros Teatrales", c:"mc3", html:`
+<div class="sec">
+  <div class="sec-title">Tres piezas cómicas breves</div>
+  <div class="def">El teatro breve agrupa varias piezas cómicas que se representaban en los entreactos o al comienzo/final de las obras principales: el <strong>paso</strong>, el <strong>entremés</strong> y el <strong>sainete</strong>.</div>
+</div>
+<div class="sec">
+  <div class="sec-title">El Paso</div>
+  <div class="teatro-block">
+    <div class="tb-label">Definición completa</div>
+    <div class="tb-text">Un <strong>paso</strong> es una pieza teatral breve y cómica, protagonizada por personajes populares, que se representaba en los entreactos de comedias largas. Tiene una trama sencilla en la que, con frecuencia, un pícaro engaña a una persona ingenua, tradicionalmente llamado "bobo".</div>
+  </div>
+</div>
+<div class="sec">
+  <div class="sec-title">El Entremés</div>
+  <div class="teatro-block">
+    <div class="tb-label">Definición completa</div>
+    <div class="tb-text">El <strong>entremés</strong> es una pieza teatral corta y jocosa, representada al comienzo, intermedios o final de la obra principal. También está protagonizada por personajes cotidianos (generalmente más numerosos que en los pasos), y su intención es satirizar y criticar los defectos humanos o algún aspecto de la sociedad.</div>
+  </div>
+</div>
+<div class="sec">
+  <div class="sec-title">El Sainete</div>
+  <div class="teatro-block">
+    <div class="tb-label">Definición completa</div>
+    <div class="tb-text">Como el paso y el entremés, el <strong>sainete</strong> es una pieza cómica breve, representada en los entreactos de obras largas, de tono y personajes populares, a los que se caracteriza por una jerga peculiar. El sainete, de ambiente costumbrista, representa y ridiculiza ciertos hábitos y vicios sociales y en ocasiones alterna los diálogos con pasajes cantados.</div>
+  </div>
+</div>
+<div class="sec">
+  <div class="sec-title">Comparativa de los tres subgéneros</div>
+  <div class="sub-grid">
+    <div class="sub-card" style="--chip-color:#c0392b;">
+      <div class="sc-name">El Paso</div>
+      <div class="sc-body"><strong>Longitud:</strong> breve y cómica.<br><strong>Personajes:</strong> populares (pícaro y "bobo").<br><strong>Cuándo:</strong> entreactos de comedias largas.<br><strong>Trama:</strong> sencilla, engaño del pícaro al ingenuo.</div>
+    </div>
+    <div class="sub-card" style="--chip-color:#2980b9;">
+      <div class="sc-name">El Entremés</div>
+      <div class="sc-body"><strong>Longitud:</strong> corta y jocosa.<br><strong>Personajes:</strong> cotidianos (más numerosos que en el paso).<br><strong>Cuándo:</strong> comienzo, intermedios o final.<br><strong>Intención:</strong> satirizar defectos humanos o sociales.</div>
+    </div>
+    <div class="sub-card" style="--chip-color:#27ae60;">
+      <div class="sc-name">El Sainete</div>
+      <div class="sc-body"><strong>Longitud:</strong> breve y cómica.<br><strong>Personajes:</strong> populares con jerga peculiar.<br><strong>Ambiente:</strong> costumbrista.<br><strong>Rasgo:</strong> ridiculiza hábitos sociales; puede alternar con pasajes cantados.</div>
+    </div>
+  </div>
+</div>
+<div class="sec">
+  <div class="sec-title">Conceptos clave</div>
+  <span class="kc">Paso</span><span class="kc">Entremés</span><span class="kc">Sainete</span><span class="kc">Entreacto</span><span class="kc">Pícaro</span><span class="kc">Bobo</span><span class="kc">Costumbrista</span><span class="kc">Jerga</span><span class="kc">Satirizar</span><span class="kc">Pasajes cantados</span>
+</div>
+<div class="summary">
+  <div class="summary-label">Resumen</div>
+  <p>El paso (trama del pícaro que engaña al bobo), el entremés (sátira social con personajes cotidianos numerosos) y el sainete (ambiente costumbrista con jerga peculiar y a veces pasajes cantados) son las tres piezas cómicas breves del teatro clásico español.</p>
+</div>
+`}
+];
+
+function open_(i){
+  const d=D[i], ov=document.getElementById('ov'), mo=document.getElementById('mo');
+  mo.className='modal '+d.c;
+  document.getElementById('mnum').textContent=d.num;
+  document.getElementById('mtitle').textContent=d.title;
+  document.getElementById('mbody').innerHTML=d.html;
+  ov.classList.add('on');
+  document.body.style.overflow='hidden';
+  ov.scrollTop=0;
+}
+function close_(){
+  document.getElementById('ov').classList.remove('on');
+  document.body.style.overflow='';
+}
+function bgClose(e){if(e.target===document.getElementById('ov'))close_();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close_();});
+</script>
+</body>
+</html>
